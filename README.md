@@ -1,6 +1,18 @@
-# War Trade Intelligence Dashboard 🌍📉
+# ⚔ War Trade Intelligence Dashboard 🌍📉
 
 A production-grade, real-time global conflict risk trading platform. This system ingests geopolitical data, calculates risk indices using **NVIDIA NIM (Llama 3.1 405B)**, and maps impacts directly to financial assets.
+
+> **Transforming Global Conflict Risk into Real-Time Portfolio Signals.**
+
+---
+
+## 📸 Dashboard Overview
+
+![War Trade Intelligence Dashboard](Screenshot%202026-03-16%20170421.png)
+
+*Real-time visualization of global hotspots and their correlated market impact.*
+
+---
 
 ## 🚀 Quick Start
 
@@ -35,45 +47,81 @@ A production-grade, real-time global conflict risk trading platform. This system
 
 ---
 
+## ✨ Features
+
+- **3D Interactive Globe**: High-fidelity visualization of conflict zones with pulsing hotspot markers.
+- **AI-Powered Risk Scoring**: Real-time analysis using **NVIDIA NIM (meta/llama-3.1-405b-instruct)** to quantify geopolitical tension.
+- **Asset Correlation Engine**: Automatically maps conflict events to commodities (Gold, Oil), currencies, and equities.
+- **Live Intel Reports**: Premium UI overlays providing deep-dive analysis on specific events.
+- **Automated Workflows**: Multi-source ingestion (GDELT, ACLED, NewsAPI) orchestrated via n8n.
+- **Portfolio Impact Tracking**: Real-time sentiment (Bullish/Bearish) based on live war signals.
+
+---
+
 ## 🏗️ Architecture
 
-### Data Ingestion Layer
-- **GDELT**: Monitors global knowledge graph for conflict markers.
-- **ACLED**: Specialized armed conflict event tracking.
-- **NewsAPI/UNOCHA**: Humanitarian and news-based escalation signals.
+The system is built on a modular, high-performance stack designed for low-latency signal processing.
 
-### Intelligence Layer
-- **NVIDIA NIM Scorer**: Contextual analysis using `meta/llama-3.1-405b-instruct`.
-- **Regional Risk Engine**: Multi-factor weighting (Severity, Escalation Velocity, Tone, Nuclear/Troop Signals).
-- **Asset Correlator**: Maps events to tickers like Gold (GLD), VIX, Oil, and S&P 500.
+```mermaid
+graph TD
+    subgraph "Data Sources"
+        GDELT[GDELT GKG]
+        ACLED[ACLED API]
+        NewsAPI[NewsAPI]
+        OCHA[UN OCHA RSS]
+    end
 
-### Visualization Layer
-- **3D Globe**: Real-time hotspot markers and impact arcs.
-- **Risk Trends**: Dynamic time-series of global tension.
-- **Portfolio Impact**: Direct trade sentiment (Bullish/Bearish) based on war events.
+    subgraph "Ingestion & Processing"
+        n8n[n8n Orchestration]
+        FastAPI[FastAPI Backend]
+        NVIDIA[NVIDIA NIM Llama 3.1 405B]
+    end
+
+    subgraph "Storage"
+        PG[(PostgreSQL)]
+        Redis[(Redis Cache)]
+    end
+
+    subgraph "Frontend"
+        React[React + Vite]
+        Globe[Globe.gl 3D]
+        Charts[Chart.js]
+    end
+
+    GDELT --> n8n
+    ACLED --> n8n
+    NewsAPI --> n8n
+    OCHA --> n8n
+    n8n --> FastAPI
+    FastAPI --> NVIDIA
+    FastAPI --> PG
+    FastAPI --> Redis
+    Redis --> React
+    FastAPI -- WebSocket --> React
+    React --> Globe
+    React --> Charts
+```
 
 ---
 
 ## 🛠️ Tech Stack
-- **Backend**: FastAPI, SQLAlchemy (Async), PostgreSQL, Redis.
-- **Frontend**: React, Vite, Globe.gl, Chart.js.
-- **AI**: NVIDIA NIM API.
+
+- **Backend**: FastAPI (Python), SQLAlchemy (Async), PostgreSQL, Redis.
+- **Frontend**: React, Vite, Globe.gl, Chart.js, Tailwind CSS.
+- **AI/LLM**: NVIDIA NIM API (Llama 3.1 405B).
 - **Automation**: n8n.
-- **Deployment**: Docker Compose.
+- **Infrastructure**: Docker, Docker Compose.
 
 ---
 
-## 📸 Screenshots
+## ✅ Verified Capabilities
 
-![Dashboard Overview](file:///C:/Users/DHARMIK/.gemini/antigravity/brain/7773efc1-9493-4c6f-93df-164f747cecbf/dashboard_full_view_1773656697705.png)
-
----
-
-## ✅ Verified Features
 - [x] Regional conflict clustering and heatmapping.
 - [x] AI-driven causal link analysis for market assets.
 - [x] Automated WebSocket updates for live data feeds.
 - [x] Transactional safety for high-volume ingestion.
+- [x] High-fidelity Intel Report UI with micro-animations.
 
 ---
+
 *Built with Antigravity by Google DeepMind.*
