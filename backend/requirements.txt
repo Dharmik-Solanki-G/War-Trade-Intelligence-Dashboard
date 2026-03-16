@@ -1,0 +1,19 @@
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+sqlalchemy[asyncio]==2.0.30
+asyncpg==0.29.0
+alembic==1.13.1
+redis[asyncio]==5.0.4
+openai==1.30.1          # Used for NVIDIA NIM (OpenAI-compatible SDK)
+yfinance==0.2.40
+httpx==0.27.0
+feedparser==6.0.11      # RSS parsing for UNOCHA
+pydantic==2.7.1
+pydantic-settings==2.3.0
+python-dotenv==1.0.1
+pandas==2.2.2
+numpy==1.26.4
+python-multipart==0.0.9
+websockets==12.0
+apscheduler==3.10.4
+loguru==0.7.2
